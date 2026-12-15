@@ -1,0 +1,38 @@
+{
+  "run": "abl_yolo26_full_nomosaic",
+  "arm": "ablation",
+  "description": "YOLO26 on full frames at 640 with mosaic disabled - tests the 2-pixel label-deletion mechanism.",
+  "notes": [
+    "Ultralytics runs box_candidates(wh_thr=2, area_thr=0.10) after every geometric augmentation,",
+    "so a target box with a side of 2 pixels or less is deleted before the model ever sees it.",
+    "With mosaic=1.0 each source image occupies about half the canvas, and with scale=0.5 an",
+    "object can shrink by a further factor of two. An object that is 8 pixels at 640 can",
+    "therefore be removed from the targets entirely.",
+    "This predicts that turning mosaic off should HELP small-object average precision, which",
+    "contradicts the usual assumption that mosaic always helps. A negative result is still",
+    "worth having, because the mechanism is stated in advance and either survives or does not.",
+    "",
+    "A wall-clock cap of 8 hours sits alongside the fifty-epoch target: on a",
+    "slow runtime the trainer stops on time with a usable best checkpoint instead of",
+    "dying mid-run and losing the session. Whatever it reaches is reported as the epoch",
+    "budget actually used."
+  ],
+  "model": "yolo26",
+  "prepared": "prepared",
+  "out": "runs/abl_yolo26_full_nomosaic",
+  "checkpoint_candidates": [
+    "yolo26n.pt"
+  ],
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 4,
+  "patience": 50,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ultralytics": {
+    "mosaic": 0.0,
+    "time": 8.0
+  },
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/abl_yolo26_full_nomosaic"
+}

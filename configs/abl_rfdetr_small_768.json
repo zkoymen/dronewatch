@@ -1,0 +1,25 @@
+{
+  "run": "abl_rfdetr_small_768",
+  "arm": "ablation",
+  "description": "RF-DETR-Small at resolution 768 - does the transformer's deficit close with more pixels?",
+  "notes": [
+    "768 = 24 x 32, so it satisfies RF-DETR's divisibility rule and does not invalidate the",
+    "pretrained checkpoint. If the transformer catches up at higher resolution, the honest",
+    "conclusion is resolution-bound rather than architecture-bound.",
+    "Watch memory: a larger resolution with the same batch size costs more activation memory,",
+    "and the documented multi_scale default is already disabled for that reason."
+  ],
+  "model": "rfdetr",
+  "prepared": "prepared",
+  "out": "runs/abl_rfdetr_small_768",
+  "rfdetr_size": "small",
+  "epochs": 50,
+  "resolution": 768,
+  "batch": 4,
+  "grad_accum": 4,
+  "lr": 0.0001,
+  "workers": 4,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/abl_rfdetr_small_768"
+}

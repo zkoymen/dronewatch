@@ -1,0 +1,37 @@
+{
+  "run": "arm_a_yolo26_tiled",
+  "arm": "A",
+  "description": "YOLO26 fine-tuned on native-resolution 640-pixel tiles, evaluated with the identical tiling.",
+  "notes": [
+    "The small-object arm. At a 640-pixel full frame the median object in this dataset is 8.8",
+    "pixels across; inside a native-resolution 640-pixel tile the same object is 44 pixels",
+    "across. Nothing about the objects changes, only the pixel budget spent on them.",
+    "checkpoint_candidates names exactly one checkpoint on purpose. A fallback chain would let",
+    "arm A start from a different architecture than arm B and silently destroy the comparison.",
+    "Tile geometry, the measured placement statistics and the label-noise count are recorded in",
+    "the export's tile_meta.json; the run refuses to start if that export is not the one built",
+    "from the committed split files.",
+    "",
+    "A wall-clock cap of 8 hours sits alongside the fifty-epoch target: on a",
+    "slow runtime the trainer stops on time with a usable best checkpoint instead of",
+    "dying mid-run and losing the session. Whatever it reaches is reported as the epoch",
+    "budget actually used."
+  ],
+  "model": "yolo26",
+  "prepared": "prepared_tiled",
+  "out": "runs/arm_a_yolo26_tiled",
+  "checkpoint_candidates": [
+    "yolo26n.pt"
+  ],
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 4,
+  "patience": 50,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/arm_a_yolo26_tiled",
+  "ultralytics": {
+    "time": 8.0
+  }
+}

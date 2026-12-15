@@ -1,0 +1,32 @@
+{
+  "run": "probe_short_yolo26_full",
+  "arm": "diagnostic",
+  "description": "Fifteen epochs of arm B, to see the shape of the curve before paying for the whole budget.",
+  "notes": [
+    "Identical to arm B in every setting that matters, and deliberately short. Its purpose is",
+    "to answer three questions with evidence instead of assumption: how long an epoch actually",
+    "takes on this hardware, whether mean average precision is still climbing at the end, and",
+    "whether the loss behaves.",
+    "",
+    "If mAP has flattened well before epoch fifteen, the hundred-epoch budget is buying nothing",
+    "and every arm can be shortened together. If it is still climbing steeply, a hundred epochs",
+    "is not enough. Either way the decision comes from a curve rather than from a guess.",
+    "",
+    "The resulting checkpoint is also what the visual check draws boxes with. Numbers say a model",
+    "scores badly; looking at its predictions says whether it fails in a way that makes sense."
+  ],
+  "model": "yolo26",
+  "prepared": "prepared",
+  "out": "runs/probe_short_yolo26_full",
+  "checkpoint_candidates": [
+    "yolo26n.pt"
+  ],
+  "epochs": 15,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 4,
+  "patience": 15,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/probe_short_yolo26_full"
+}

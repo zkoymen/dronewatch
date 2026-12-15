@@ -1,0 +1,28 @@
+{
+  "run": "arm_c_rfdetr_small_full",
+  "arm": "C",
+  "description": "RF-DETR-Small fine-tuned on full frames at 640 - the architecture axis.",
+  "notes": [
+    "A transformer set-prediction detector against the CNN: two architecturally different",
+    "pretrained models, not two settings of one.",
+    "Resolution is 640 because RF-DETR defaults to 512 and YOLO to 640. Comparing the two at",
+    "their defaults would compare pixel budgets on a dataset whose median object is 8 pixels,",
+    "and would then be reported as if it compared architectures. 640 is divisible by 32, which",
+    "is what RF-DETR requires, and it does not invalidate the pretrained checkpoint.",
+    "What cannot be matched is stated rather than hidden: the CNN starts from weights",
+    "fine-tuned on Objects365 before COCO, so it begins from substantially more data."
+  ],
+  "model": "rfdetr",
+  "prepared": "prepared",
+  "out": "runs/arm_c_rfdetr_small_full",
+  "rfdetr_size": "small",
+  "epochs": 50,
+  "resolution": 640,
+  "batch": 4,
+  "grad_accum": 4,
+  "lr": 0.0001,
+  "workers": 4,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/arm_c_rfdetr_small_full"
+}

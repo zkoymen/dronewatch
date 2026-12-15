@@ -1,0 +1,42 @@
+{
+  "run": "abl_yolo26_frozen_backbone",
+  "arm": "ablation",
+  "description": "YOLO26 on full frames at 640 with the backbone frozen - does a small dataset prefer less capacity to adapt?",
+  "notes": [
+    "An ablation, never a headline. The project's own rules reject frozen-versus-full fine-tuning",
+    "as a way of satisfying the two-architecture requirement, and it is not used that way here:",
+    "this measures whether full fine-tuning is the right choice for 5,668 images, nothing more.",
+    "",
+    "5,668 training images is small for a detector, and the domain differs from COCO - aerial",
+    "maritime rather than ground-level photography - so the expectation runs both ways. Full",
+    "fine-tuning adapts to the new domain but has the capacity to overfit; a frozen backbone",
+    "keeps the pretrained features and can only learn the head. Whichever way it comes out is",
+    "worth a sentence in the report, and a negative result is still a result.",
+    "",
+    "Freezing is expressed as the number of leading layers to hold, which is the only form",
+    "Ultralytics supports; the value is chosen to cover the backbone rather than tuned.",
+    "",
+    "A wall-clock cap of 8 hours sits alongside the fifty-epoch target: on a",
+    "slow runtime the trainer stops on time with a usable best checkpoint instead of",
+    "dying mid-run and losing the session. Whatever it reaches is reported as the epoch",
+    "budget actually used."
+  ],
+  "model": "yolo26",
+  "prepared": "prepared",
+  "out": "runs/abl_yolo26_frozen_backbone",
+  "checkpoint_candidates": [
+    "yolo26n.pt"
+  ],
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 4,
+  "patience": 50,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ultralytics": {
+    "freeze": 10,
+    "time": 8.0
+  },
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/abl_yolo26_frozen_backbone"
+}

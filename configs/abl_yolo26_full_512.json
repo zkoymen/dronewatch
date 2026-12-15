@@ -1,0 +1,33 @@
+{
+  "run": "abl_yolo26_full_512",
+  "arm": "ablation",
+  "description": "YOLO26 on full frames at 512 - the matched-resolution control.",
+  "notes": [
+    "Ranked first of the three affordable ablations, because it is the one that can kill the",
+    "headline. If arm A's advantage disappears when the CNN is simply given the same number of",
+    "pixels per object, then the finding is about resolution, not about tiling.",
+    "Run only after arms A and B have been scored.",
+    "",
+    "A wall-clock cap of 8 hours sits alongside the fifty-epoch target: on a",
+    "slow runtime the trainer stops on time with a usable best checkpoint instead of",
+    "dying mid-run and losing the session. Whatever it reaches is reported as the epoch",
+    "budget actually used."
+  ],
+  "model": "yolo26",
+  "prepared": "prepared",
+  "out": "runs/abl_yolo26_full_512",
+  "checkpoint_candidates": [
+    "yolo26n.pt"
+  ],
+  "epochs": 50,
+  "imgsz": 512,
+  "batch": 16,
+  "workers": 4,
+  "patience": 50,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/abl_yolo26_full_512",
+  "ultralytics": {
+    "time": 8.0
+  }
+}

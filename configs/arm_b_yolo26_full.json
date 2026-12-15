@@ -1,0 +1,34 @@
+{
+  "run": "arm_b_yolo26_full",
+  "arm": "B",
+  "description": "YOLO26 fine-tuned on full frames at 640 - the control for arm A.",
+  "notes": [
+    "Identical to arm A except that the frames are not cut up. Same checkpoint, same split,",
+    "same epoch budget, same augmentation stack, same evaluator.",
+    "This one checkpoint is scored twice: once on full frames, which is what it was trained",
+    "for, and once with tiled inference, which measures the train/test scale mismatch without",
+    "spending a second training run. That is the whole reason inference is a separate script.",
+    "",
+    "A wall-clock cap of 8 hours sits alongside the fifty-epoch target: on a",
+    "slow runtime the trainer stops on time with a usable best checkpoint instead of",
+    "dying mid-run and losing the session. Whatever it reaches is reported as the epoch",
+    "budget actually used."
+  ],
+  "model": "yolo26",
+  "prepared": "prepared",
+  "out": "runs/arm_b_yolo26_full",
+  "checkpoint_candidates": [
+    "yolo26n.pt"
+  ],
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 4,
+  "patience": 50,
+  "seed": 0,
+  "split_kind": "grouped",
+  "ckpt_mirror": "/content/drive/MyDrive/dronewatch-runs/arm_b_yolo26_full",
+  "ultralytics": {
+    "time": 8.0
+  }
+}
