@@ -1,0 +1,40 @@
+{
+  "dataset": "SeaDronesSee Object Detection v2",
+  "source_annotation": "annotations/instances_train.json",
+  "seed": 0,
+  "group_definition": "one source video is one group; stills are grouped into inferred sessions",
+  "session_gap": 20,
+  "class_names": [
+    "swimmer",
+    "boat",
+    "jetski",
+    "life_saving_appliances",
+    "buoy"
+  ],
+  "source_category_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "group_count": 55,
+  "image_count": 8930,
+  "counts": {
+    "grouped": {
+      "train": 5668,
+      "val": 1202,
+      "test": 2060
+    },
+    "random": {
+      "train": 6251,
+      "val": 1339,
+      "test": 1340
+    },
+    "leakage": {
+      "train": 3400,
+      "test_leaky": 601,
+      "test_clean": 3375
+    }
+  }
+}

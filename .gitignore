@@ -1,0 +1,46 @@
+# Private notes and scratch work
+docs/
+/_*/
+
+# Datasets and archives
+data/
+datasets/
+prepared*/
+*.zip
+*.tar.gz
+*.7z
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+token.json
+
+# Model artifacts and run outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+runs/
+outputs/
+analysis/
+wandb/
+
+# Editor configuration
+.vscode/
+.idea/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
